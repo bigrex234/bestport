@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="REX — Software Developer, Video Editor and Creative Technologist.">
+  <title>REX — Developer & Creative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#09090d;--panel:#111117;--panel2:#171720;--line:#292933;--muted:#9999a8;--text:#f5f5f7;--purple:#a855f7;--cyan:#54d9ff;--max:1440px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,9,13,.86);backdrop-filter:blur(18px);z-index:10}
+    .brand{font:700 24px 'Space Grotesk';letter-spacing:-1.5px}.brand span{color:var(--purple)}.navlinks{display:flex;gap:32px;color:#c6c6d0;font-size:13px}.navlinks a:hover{color:white}
+    .nav-cta{border:1px solid #45404f;padding:10px 17px;border-radius:99px;font-size:12px}.nav-cta:hover{background:white;color:#09090d}
+    .hero{padding:78px 0 54px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:600px;height:600px;right:-100px;top:-230px;background:radial-gradient(circle,rgba(139,60,255,.2),transparent 68%);pointer-events:none}
+    .eyebrow,.mono{font:11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+    .hero h1{font:600 clamp(48px,8vw,112px)/.98 'Space Grotesk';letter-spacing:-.075em;max-width:1000px;margin:24px 0 25px}.hero h1 em{font-style:normal;color:var(--purple)}.hero-copy{max-width:660px;color:#b8b8c4;font-size:16px;line-height:1.8}
+    .hero-bottom{display:flex;align-items:center;gap:16px;margin-top:32px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:7px;background:#f4f1fa;color:#101016;font-weight:700;font-size:13px}.btn.secondary{background:transparent;color:white;border:1px solid #393944}.btn:hover{transform:translateY(-2px)}
+    .availability{display:inline-flex;align-items:center;gap:9px;color:#bdbdc8;font-size:12px;margin-left:10px}.dot{height:7px;width:7px;border-radius:50%;background:#67e8a5;box-shadow:0 0 12px #67e8a5}
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:46px;padding:36px 0 100px;border-top:1px solid var(--line)}
+    .profile{position:sticky;top:108px;align-self:start}.avatar{width:86px;height:86px;border-radius:50%;border:3px solid #24202e;object-fit:cover;background:#21182d}.profile h2{font:600 24px 'Space Grotesk';margin:18px 0 5px}.role{color:var(--muted);font-size:13px;margin:0 0 22px}.profile-bio{color:#aaaab7;font-size:13px;line-height:1.75}
+    .profile-meta{display:grid;gap:13px;margin:24px 0;color:#c4c4cf;font-size:12px}.profile-meta div{display:flex;align-items:center;gap:10px}.meta-icon{color:var(--purple);width:17px;text-align:center}
+    .socials{display:flex;gap:9px;margin-top:24px}.socials a{height:35px;width:35px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#c5c5cf;font-size:11px}.socials a:hover{border-color:var(--purple);color:white}
+    .side-label{font:10px 'DM Mono';letter-spacing:1.8px;color:#777785;text-transform:uppercase;margin:34px 0 14px}.skill-tags{display:flex;flex-wrap:wrap;gap:7px}.skill-tags span{border:1px solid #30303b;background:#111117;color:#bdbdc8;padding:7px 9px;border-radius:4px;font-size:10px}
+    .content{min-width:0}.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 22px}.section-head h2{font:600 28px 'Space Grotesk';letter-spacing:-1px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:0}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.project{border:1px solid #292933;border-radius:9px;overflow:hidden;background:var(--panel);transition:.25s}.project:hover{transform:translateY(-5px);border-color:#625075}
+    .cover{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;background:#17121f}
+    .cover:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 10%,rgba(168,85,247,.75),transparent 50%),radial-gradient(ellipse at 90% 90%,rgba(50,190,255,.2),transparent 55%)}
+    .cover:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-45px;top:-75px;box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 55px rgba(255,255,255,.02)}
+    .cover .art{position:relative;z-index:1;text-align:center}.art .small{font:10px 'DM Mono';letter-spacing:3px;color:#d9c7f3}.art strong{display:block;font:700 clamp(28px,4vw,52px)/.95 'Space Grotesk';letter-spacing:-3px;text-transform:uppercase}.art span{display:inline-block;margin-top:12px;padding:7px 13px;background:#8b35ed;color:white;font:700 10px 'DM Mono';letter-spacing:1px}
+    .cover.ai{background:linear-gradient(135deg,#101d31,#24133d 65%,#09090d)}.cover.ai:before{background:radial-gradient(circle at 50% 50%,rgba(57,197,255,.35),transparent 55%),radial-gradient(circle at 15% 15%,rgba(168,85,247,.6),transparent 50%)}
+    .cover.academic{background:linear-gradient(135deg,#102b2d,#14201d)}.cover.academic:before{background:radial-gradient(circle at 80% 20%,rgba(76,226,176,.35),transparent 55%)}
+    .cover.anime{background:linear-gradient(135deg,#1b1233,#26124a)}.cover.anime:before{background:radial-gradient(circle at 20% 80%,rgba(255,77,174,.35),transparent 55%)}
+    .project-info{padding:17px 18px 18px}.project-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.project h3{font:600 17px 'Space Grotesk';margin:0}.project-type{font:9px 'DM Mono';color:#b68af1;letter-spacing:1px;text-transform:uppercase}.project-info p{font-size:12px;color:#a6a6b3;line-height:1.65;margin:10px 0 14px}.stack{font:10px 'DM Mono';color:#777785}
+    .about{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.about p{color:#aaaab7;font-size:13px;line-height:1.9;margin:15px 0}.interest-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.interest-list span{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:5px;font-size:11px;color:#c9c9d2}
+    .services{margin-top:68px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.service{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:7px}.service b{font:600 14px 'Space Grotesk'}.service p{font-size:11px;color:#9999a8;line-height:1.6}
+    .contact{margin-top:76px;padding:34px;border:1px solid #46335c;border-radius:10px;background:radial-gradient(ellipse at 100% 0,rgba(142,65,211,.2),transparent 55%),#111117}.contact h2{font:600 clamp(28px,4vw,45px) 'Space Grotesk';letter-spacing:-2px;margin:10px 0}.contact p{color:#aaaab7;font-size:13px;line-height:1.7;max-width:500px}.contact a{display:inline-block;margin-top:14px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:#777785;font:10px 'DM Mono';display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:900px){.layout{grid-template-columns:220px 1fr;gap:28px}.cover{height:185px}.service-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){.wrap{width:min(100% - 36px,var(--max))}.nav{height:64px}.navlinks{display:none}.hero{padding:62px 0 42px}.hero h1{font-size:clamp(46px,13vw,76px)}.hero-copy{font-size:14px}.layout{display:flex;flex-direction:column;padding-top:28px}.profile{position:static;display:grid;grid-template-columns:72px 1fr;column-gap:15px;align-items:center}.avatar{width:72px;height:72px;grid-row:span 2}.profile h2{font-size:20px;margin:0}.role{margin:4px 0 0}.profile-bio,.profile-meta,.socials,.side-label,.skill-tags{display:none}.content{width:100%}.work-grid{grid-template-columns:1fr}.cover{height:220px}.about-grid{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr}.contact{padding:25px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="nav wrap">
+    <a class="brand" href="#">REX<span>.</span></a>
+    <nav class="navlinks"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">SOFTWARE ENGINEERING × CREATIVE TECHNOLOGY</div>
+      <h1>I build digital<br>things & create <em>visuals.</em></h1>
+      <p class="hero-copy">I'm Rex — a software engineering student, developer, video editor and creative technologist. I turn ideas into useful digital experiences and bring stories to life through motion, design and technology.</p>
+      <div class="hero-bottom">
+        <a class="btn" href="#work">Explore my work <span>↘</span></a>
+        <a class="btn secondary" href="#contact">Get in touch ↗</a>
+        <span class="availability"><i class="dot"></i> Open to projects & collaboration</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="profile">
+        <img class="avatar" src="{{ url_for('static', filename='pfp.jpg') }}" alt="Rex profile picture">
+        <h2>REX</h2><p class="role">Developer · Video Editor · Creative</p>
+        <p class="profile-bio">Curious by nature. Builder by choice. I work across software, visual storytelling and emerging technology.</p>
+        <div class="profile-meta">
+          <div><span class="meta-icon">⌘</span> Software Engineering Student</div>
+          <div><span class="meta-icon">◉</span> Full-stack & Creative Development</div>
+          <div><span class="meta-icon">✳</span> Video Editing & Motion Design</div>
+          <div><span class="meta-icon">⌖</span> Nigeria · Available Worldwide</div>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/bigrex234" aria-label="GitHub">GH</a><a href="https://www.linkedin.com/in/olamide-balogun-b912a6324/?isSelfProfile=true" aria-label="LinkedIn">in</a><a href="https://www.tiktok.com/@rex4u_" aria-label="TikTok">TK</a><a href="mailto:bigrexedits777@gmail.com" aria-label="Email">↗</a>
+        </div>
+        <div class="side-label" id="skills">Tech stack</div>
+        <div class="skill-tags"><span>Python</span><span>Flask</span><span>JavaScript</span><span>HTML / CSS</span><span>SQLite</span><span>Git</span><span>Pandas</span><span>Scikit-learn</span></div>
+        <div class="side-label">Creative tools</div>
+        <div class="skill-tags"><span>After Effects</span><span>Sapphire</span><span>Boris FX</span><span>Twixtor</span><span>Element 3D</span><span>Flow</span></div>
+      </aside>
+
+      <div class="content">
+        <section id="work">
+          <div class="section-head"><h2>Selected work<span style="color:var(--purple)">.</span></h2><p>01 — 04 / PROJECTS</p></div>
+          <div class="work-grid">
+            <article class="project">
+              <div class="cover ai"><div class="art"><div class="small">INTELLIGENCE, IN YOUR FLOW</div><strong>REX AI</strong><span>AI ASSISTANT</span></div></div>
+              <div class="project-info"><div class="project-top"><h3>Rex AI</h3><span class="project-type">Artificial Intelligence</span></div><p>An AI-powered assistant built with Flask, bringing conversational AI, voice interaction and chat history into one experience.</p><div class="stack">PYTHON · FLASK · GROQ · JAVASCRIPT</div></div>
+            </article>
+            <article class="project">
+              <div class="cover"><div class="art"><div class="small">CAMPUS, CONNECTED</div><strong>FUNAAB<br>ONE</strong><span>STUDENT PLATFORM</span></div></div>
+              <div class="project-info"><div class="project-top"><h3>FUNAAB ONE</h3><span class="project-type">Web Platform</span></div><p>A campus-focused digital platform bringing student tools, campus interactions, tutorials and marketplace features together.</p><div class="stack">PYTHON · WEB · DATABASES</div></div>
+            </article>
+            <article class="project">
+              <div class="cover academic"><div class="art"><div class="small">MAKE EVERY HOUR COUNT</div><strong>REX<br>ACADEMIC</strong><span>STUDY SMARTER</span></div></div>
+              <div class="project-info"><div class="project-top"><h3>Rex Academic System</h3><span class="project-type">Productivity</span></div><p>A personal academic productivity tool with a dynamic timetable and next-class information for managing university life.</p><div class="stack">FLASK · HTML · CSS · JAVASCRIPT</div></div>
+            </article>
+            <article class="project">
+              <div class="cover anime"><div class="art"><div class="small">YOUR ANIME UNIVERSE</div><strong>ANIMEX</strong><span>DISCOVER · TRACK · EXPLORE</span></div></div>
+              <div class="project-info"><div class="project-top"><h3>AnimeX</h3><span class="project-type">Entertainment</span></div><p>An anime-focused web experience built around discovery, structured anime data and a love for digital experiences.</p><div class="stack">JAVASCRIPT · ANILIST API · SUPABASE</div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="about" id="about">
+          <div class="section-head"><h2>A little about me<span style="color:var(--purple)">.</span></h2><span class="mono">THE PERSON BEHIND THE PIXELS</span></div>
+          <div class="about-grid">
+            <div><p>My world sits at the intersection of technology and creativity. I enjoy building practical software, exploring emerging technologies and crafting visuals that make people stop scrolling.</p><p>I primarily work with Python and Flask, and I'm continuously growing my skills across frontend development, APIs, databases and data science. On the creative side, I use motion, rhythm, typography and effects to tell stories with impact.</p></div>
+            <div><p>I learn by building — experimenting with ideas, taking things apart, solving problems and turning concepts into working projects. I'm especially interested in the possibilities that emerge when software meets the physical and creative worlds.</p><div class="interest-list"><span>◈ Artificial Intelligence</span><span>⌁ Cybersecurity</span><span>⌘ Robotics & IoT</span><span>▧ Machine Learning</span></div></div>
+          </div>
+        </section>
+
+        <section class="services">
+          <div class="section-head"><h2>What I do<span style="color:var(--purple)">.</span></h2><span class="mono">CODE × CREATE</span></div>
+          <div class="service-grid">
+            <div class="service"><b>01 / Development</b><p>Web applications, backend systems, APIs and practical software solutions.</p></div>
+            <div class="service"><b>02 / Video & Motion</b><p>Motion graphics, velocity edits, AMVs, promotional videos and reels.</p></div>
+            <div class="service"><b>03 / Experimentation</b><p>AI, data, embedded systems and creative technology prototypes.</p></div>
+          </div>
+        </section>
+
+        <section class="contact" id="contact">
+          <div class="eyebrow">HAVE A PROJECT IN MIND?</div>
+          <h2>Let's make something<br><em style="color:var(--purple);font-style:normal">worth experiencing.</em></h2>
+          <p>Whether it's a software project, a creative collaboration or an interesting idea, I'm always open to a good conversation.</p>
+          <a class="btn" href="mailto:hello@rex.dev">Start a conversation ↗</a>
+        </section>
+      </div>
+    </section>
+    <footer><span>© 2026 REX — BUILT WITH CURIOSITY.</span><span>DEVELOPER · EDITOR · CREATIVE TECHNOLOGIST</span></footer>
+  </main>
+</body>
+</html>
